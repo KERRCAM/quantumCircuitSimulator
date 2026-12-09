@@ -236,7 +236,7 @@ void testMaxQubits(int n){
 
 void stressTest(int q, int d){
 
-    // system("sudo ./ppat simulator &");
+    system("sudo ./ppat simulator &");
     double start = omp_get_wtime();
     int flip = 0;
 
@@ -255,7 +255,7 @@ void stressTest(int q, int d){
     // printProbabilities(qc);
 
     printf("Program run time (%d threads) = %lf seconds\n", omp_get_max_threads(), omp_get_wtime() - start);
-    // system("sudo killall powermetrics");
+    system("sudo killall powermetrics");
 
     printf("\n#---------------------------------------------------------------------------------------------------#\n");
 
@@ -279,8 +279,8 @@ int main(){
     // testCNOT();
     // testGrovers();
     // testMaxDepth(2000);
-    // testMaxQubits(30);
-    stressTest(16, 10);
+    // testMaxQubits(31);
+    stressTest(26, 26);
 
     return 0;
 

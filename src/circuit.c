@@ -1,6 +1,7 @@
 /* LIBRARY IMPORTS */
 #include <stdlib.h>
 #include <complex.h>
+#include <unistd.h>
 
 /* LOCAL IMPORTS */
 #include <circuit.h>
@@ -247,20 +248,29 @@ void executeCircuit(circuit* c){
 //     c->stateVector = newMatrix(totalStates, 1);
 //     c->stateVector->mat[0] = 1.0f + 0.0f * I;
 
-//     matrix* cr = NULL;
-
 //     for (int d = 0; d < c->depth; d++){
 
 //         matrix* layer = NULL;
+//         int layerAlloc = 0;
 
 //         for (int q = c->noq - 1; q >= 0; q--){
 //             if (c->gates[q * c->depth + d].tag != -1){
-//                 if (layer == NULL){ layer = getGate(c->gates[q * c->depth + d].tag);}
-//                 else { layer = tensorProduct(layer, getGate(c->gates[q * c->depth + d].tag));}
+//                 if (layer == NULL){ layer = getGate(c->gates[q * c->depth + d].tag); layerAlloc = 0;}
+//                 else {
+//                     matrix* oldLayer = layer;
+//                     layer = tensorProduct(oldLayer, getGate(c->gates[q * c->depth + d].tag));
+//                     if (layerAlloc){ deleteMatrix(oldLayer);}
+//                     layerAlloc = 1;
+//                 }
 //             }
 //         }
 
+//         matrix* oldStateVector = c->stateVector;
 //         c->stateVector = matrixMult(layer, c->stateVector);
+//         deleteMatrix(oldStateVector);
+//         if (layerAlloc){ deleteMatrix(layer);}
+
+//     }
 
 // }
 
@@ -278,16 +288,27 @@ void executeCircuit(circuit* c){
 //     for (int d = c->depth - 1; d >= 0; d--){
 
 //         matrix* layer = NULL;
+//         int layerAlloc = 0;
 
 //         for (int q = c->noq - 1; q >= 0; q--){
 //             if (c->gates[q * c->depth + d].tag != -1){
 //                 if (layer == NULL){ layer = getGate(c->gates[q * c->depth + d].tag);}
-//                 else { layer = tensorProduct(layer, getGate(c->gates[q * c->depth + d].tag));}
+//                 else {
+//                     matrix* oldLayer = layer;
+//                     layer = tensorProduct(oldLayer, getGate(c->gates[q * c->depth + d].tag));
+//                     if (layerAlloc){ deleteMatrix(oldLayer);}
+//                     layerAlloc = 1;
+//                 }
 //             }
 //         }
 
 //         if (d == c->depth - 1){ cr = layer;}
-//         else { cr = matrixMult(cr, layer);}
+//         else {
+//             matrix* oldCr = cr;
+//             cr = matrixMult(oldCr, layer);
+//             deleteMatrix(oldCr);
+//             deleteMatrix(layer);
+//         }
 
 //     }
 
@@ -305,7 +326,7 @@ void printCircuit(circuit* c){
     for (int q = 0; q < c->noq; q++){
         printf("q%d: --", q);
         for (int d = 0; d < c->depth; d++){
-            printf("%j--", gateStrings[c->gates[q * c->depth + d].tag + 1]);
+            printf("%s--", gateStrings[c->gates[q * c->depth + d].tag + 1]);
         }
         printf("\n");
     }

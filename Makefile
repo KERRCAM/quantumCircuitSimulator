@@ -5,12 +5,13 @@ OBJ_NAME = simulator
 INCLUDE_PATHS = -Iinclude
 COMPILER_FLAGS = -Wall -Wextra -Wall -std=c99 -fopenmp -march=native
 OPT_LEVEL = -O3 # Need to be careful on this for accuracy sakes
+THREADS = 4
 
 gcc:
 	gcc-15 $(COMPILER_FLAGS) $(INCLUDE_PATHS) $(SRC_FILES) -o $(BUILD_DIR)/$(OBJ_NAME) $(OPT_LEVEL)
 
 r:
-	./$(BUILD_DIR)/$(OBJ_NAME)
+	OMP_NUM_THREADS=$(THREADS) ./$(BUILD_DIR)/$(OBJ_NAME)
 
 log:
 	@sudo ./../../../3RD_YEAR/dissertation/programPerformanceAnalysisTool/builds/processor $(OBJ_NAME)
