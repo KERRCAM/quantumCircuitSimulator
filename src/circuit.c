@@ -307,7 +307,7 @@ void executeCircuit(circuit* c){
 //             matrix* oldCr = cr;
 //             cr = matrixMult(oldCr, layer);
 //             deleteMatrix(oldCr);
-//             deleteMatrix(layer);
+//             if (layerAlloc){ deleteMatrix(layer);}
 //         }
 
 //     }

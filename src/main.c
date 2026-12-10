@@ -280,7 +280,30 @@ int main(){
     // testGrovers();
     // testMaxDepth(2000);
     // testMaxQubits(31);
-    stressTest(26, 26);
+
+    // stressTest(17, 15);
+    // stressTest(18, 15);
+    // stressTest(19, 15);
+    // stressTest(20, 15);
+    // stressTest(21, 15);
+    // stressTest(22, 15);
+    // stressTest(23, 15);
+    // stressTest(24, 15);
+    // stressTest(25, 15);
+    // stressTest(26, 15);
+
+    // stressTest(25, 1);
+    // stressTest(25, 2);
+    // stressTest(25, 3);
+    // stressTest(25, 4);
+    // stressTest(25, 5);
+    // stressTest(25, 6);
+    // stressTest(25, 7);
+    // stressTest(25, 8);
+    // stressTest(25, 9);
+    // stressTest(25, 10);
+
+    // stressTest(30, 30);
 
     return 0;
 
