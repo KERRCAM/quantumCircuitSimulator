@@ -263,6 +263,46 @@ void stressTest(int q, int d){
 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
+void largeRandomCircuit(){
+    circuit* qc = newCircuit(6, 6);
+
+    H(qc, 0, 0);
+    S(qc, 1, 0);
+    H(qc, 2, 0);
+    T(qc, 3, 0);
+    H(qc, 4, 0);
+    X(qc, 5, 0);
+    CNOT(qc, 0, 1, 1);
+    SWAP(qc, 2, 3, 1);
+    T(qc, 4, 1);
+    H(qc, 5, 1);
+    S(qc, 0, 2);
+    CZ(qc, 1, 2, 2);
+    CNOT(qc, 3, 4, 2);
+    Y(qc, 5, 2);
+    H(qc, 0, 3);
+    T(qc, 1, 3);
+    Z(qc, 2, 3);
+    S(qc, 3, 3);
+    SWAP(qc, 4, 5, 3);
+    T(qc, 0, 4);
+    CNOT(qc, 1, 2, 4);
+    H(qc, 3, 4);
+    CZ(qc, 4, 5, 4);
+    SWAP(qc, 0, 1, 5);
+    S(qc, 2, 5);
+    CNOT(qc, 3, 4, 5);
+    Y(qc, 5, 5);
+
+    printCircuit(qc);
+    executeCircuit(qc);
+    printStateVector(qc);
+    printProbabilities(qc);
+    printf("\n#---------------------------------------------------------------------------------------------------#\n");
+}
+
+/*--------------------------------------------------------------------------------------------------------------------*/
+
 int main(){
 
     initBaseGates();
@@ -280,6 +320,7 @@ int main(){
     // testGrovers();
     // testMaxDepth(2000);
     // testMaxQubits(31);
+    // largeRandomCircuit();
 
     // stressTest(17, 15);
     // stressTest(18, 15);
@@ -303,7 +344,7 @@ int main(){
     // stressTest(25, 9);
     // stressTest(25, 10);
 
-    // stressTest(30, 30);
+    // stressTest(14, 14);
 
     return 0;
 

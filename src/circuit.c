@@ -249,7 +249,7 @@ void executeCircuit(circuit* c){
 //     c->stateVector->mat[0] = 1.0f + 0.0f * I;
 
 //     for (int d = 0; d < c->depth; d++){
-
+//         sleep(1);
 //         matrix* layer = NULL;
 //         int layerAlloc = 0;
 
